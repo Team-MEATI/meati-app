@@ -20,7 +20,8 @@
         {
           "backgroundColor": "#FF590F"
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
