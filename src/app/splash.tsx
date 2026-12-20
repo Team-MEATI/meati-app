@@ -1,7 +1,7 @@
-import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { BouncingDots } from '@/components/bouncing-dots';
 import { SplashLogo } from '@/components/splash-logo';
 
 // Figma: SP-01_Splash_Loading (402 x 874 기준)
@@ -17,12 +17,8 @@ export default function SplashScreen() {
         <SplashLogo />
       </View>
 
-      <View style={styles.loader} accessibilityRole="progressbar" accessibilityLabel="Loading">
-        <Image
-          source={require('../../assets/images/splash/dots.svg')}
-          contentFit="fill"
-          style={styles.dots}
-        />
+      <View style={styles.loader}>
+        <BouncingDots />
         <Text style={styles.message}>Firing up the grill...</Text>
       </View>
     </View>
@@ -48,10 +44,6 @@ const styles = StyleSheet.create({
     right: 0,
     alignItems: 'center',
     gap: 10,
-  },
-  dots: {
-    width: 40,
-    height: 8,
   },
   message: {
     textAlign: 'center',
