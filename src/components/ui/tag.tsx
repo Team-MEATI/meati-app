@@ -5,8 +5,8 @@ import { Palette, Radius, Typography } from '@/constants/theme';
 import { Icon } from './icon';
 
 // Figma: DS / Tag — 작은 스티커 라벨
-// 비밀번호 조건(neutral → success), 레시피 난이도(success = Easy, brand = Medium), 시간(white)
-export type TagType = 'neutral' | 'success' | 'brand' | 'white';
+// 비밀번호 조건(neutral → success), 레시피 난이도(success = Easy, brand = Medium, danger = Hard), 시간(white)
+export type TagType = 'neutral' | 'success' | 'brand' | 'danger' | 'white';
 
 type Props = {
   label: string;
@@ -20,6 +20,7 @@ const COLORS: Record<TagType, { bg: string; fg: string }> = {
   neutral: { bg: Palette.bgSubtle, fg: Palette.textMuted },
   success: { bg: Palette.bgSuccessSoft, fg: Palette.textSuccess },
   brand: { bg: Palette.bgBrandTint, fg: Palette.textBrandStrong },
+  danger: { bg: Palette.bgDangerSoft, fg: Palette.textDanger },
   white: { bg: Palette.bgCanvas, fg: Palette.textPrimary },
 };
 

@@ -38,6 +38,9 @@ const Raw = {
   white: '#FFFFFF',
   green500: '#05B602',
   green50: '#E0FFE3',
+  // 시안에 아직 없는 색: 레시피 난이도 Hard 용 임시값
+  red600: '#E02424',
+  red50: '#FFE4E4',
 } as const;
 
 /** 의미(semantic) 색상 토큰 — Figma `--bb-*` 변수와 1:1 대응 */
@@ -58,6 +61,7 @@ export const Palette = {
   bgCard: Raw.gray75,
   bgDisabled: Raw.gray300,
   bgSuccessSoft: Raw.green50,
+  bgDangerSoft: Raw.red50,
   bgOverlay: 'rgba(0, 0, 0, 0.6)',
 
   // text
@@ -74,6 +78,7 @@ export const Palette = {
   textBrandStrong: Raw.orange400,
   textMaroon: Raw.maroon,
   textSuccess: Raw.green500,
+  textDanger: Raw.red600,
 
   // border
   borderDefault: Raw.gray100,

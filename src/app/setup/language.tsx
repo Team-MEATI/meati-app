@@ -16,7 +16,7 @@ import type { Language } from '@/lib/users-api';
 // 가격·환율 API 는 아직 없어서 미리보기 값은 예시로 고정한다. (API 명세서 "아직 없는 API")
 const SEARCH = require('../../../assets/images/onboarding/icon-search.svg');
 // 드롭다운 화살표는 로그인 화면의 꺾쇠 에셋을 돌려서 쓴다
-const CHEVRON = require('../../../assets/images/auth/icon-arrow-left.svg');
+const CHEVRON = require('../../../assets/images/ui/icon-arrow-left.svg');
 const SWAP = require('../../../assets/images/onboarding/icon-swap.svg');
 
 type LanguageOption = {

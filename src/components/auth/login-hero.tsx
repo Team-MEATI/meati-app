@@ -8,8 +8,8 @@ const HERO = require('../../../assets/images/splash/mascot.svg');
 const CHICKEN = require('../../../assets/images/auth/deco-chicken.svg');
 const TIMER = require('../../../assets/images/auth/deco-timer.svg');
 const WINE = require('../../../assets/images/auth/deco-wine.svg');
-const BOLT_BACK = require('../../../assets/images/auth/deco-bolt-back.svg');
-const BOLT_FRONT = require('../../../assets/images/auth/deco-bolt-front.svg');
+// 번개 그림자(뒤)와 번개(앞)는 같은 모양을 색만 바꿔 겹친다
+const BOLT = require('../../../assets/images/auth/deco-bolt.svg');
 const BOLT_ICON = require('../../../assets/images/auth/deco-bolt-icon.svg');
 
 export const LOGIN_HERO_HEIGHT = 288.78;
@@ -36,8 +36,8 @@ export function LoginHero() {
         <Image source={TIMER} contentFit="fill" style={{ width: 33.138, height: 33.138 }} />
       </View>
 
-      <Image source={BOLT_BACK} contentFit="fill" style={[styles.abs, { left: x(304.82), top: 135.76, width: 24.186, height: 31.815 }]} />
-      <Image source={BOLT_FRONT} contentFit="fill" style={[styles.abs, { left: x(303.59), top: 133.34, width: 24.186, height: 31.815 }]} />
+      <Image source={BOLT} contentFit="fill" tintColor="#9F3100" style={[styles.abs, { left: x(304.82), top: 135.76, width: 24.186, height: 31.815 }]} />
+      <Image source={BOLT} contentFit="fill" tintColor="#FEFAF4" style={[styles.abs, { left: x(303.59), top: 133.34, width: 24.186, height: 31.815 }]} />
       <View style={[styles.abs, { left: x(297.3), top: 131.32, width: 36.238, height: 36.238 }, styles.center, { transform: [{ rotate: '14.86deg' }] }]}>
         <Image source={BOLT_ICON} contentFit="contain" style={{ width: 29.631 * 0.5949, height: 29.631 * 0.8645 }} />
       </View>

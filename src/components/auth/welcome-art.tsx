@@ -35,6 +35,7 @@ export function WelcomeArt() {
             <Image
               source={WELCOME_SOURCES[p.src]}
               contentFit="fill"
+              tintColor={p.tint}
               style={
                 p.inset
                   ? { position: 'absolute', ...p.inset }

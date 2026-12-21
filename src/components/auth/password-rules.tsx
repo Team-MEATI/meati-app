@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { AuthColors } from '@/constants/auth-theme';
 import { FontFamily } from '@/constants/theme';
 
-const CHECK = require('../../../assets/images/auth/icon-check.svg');
+const CHECK = require('../../../assets/images/ui/icon-check.svg');
 
 export const PASSWORD_RULES = [
   { key: 'length', label: '8+ characters', test: (v: string) => v.length >= 8 },

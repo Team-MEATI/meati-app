@@ -23,7 +23,7 @@ import { markIntroSeen } from '@/lib/app-storage';
 // Figma: OB-01_Onboarding_Scan / OB-02_Onboarding_Fridge / OB-03_Onboarding_BBQ (402 x 874 기준)
 // 앱을 처음 켰을 때만 나오는 인트로. 끝까지 보거나 Skip 하면 다시 나오지 않는다. (시연 모드 제외)
 // 로그인·회원가입 화면과 같은 화살표 에셋. 시안 색(#4E4E4E)은 tintColor 로 맞춘다.
-const ARROW_LEFT = require('../../assets/images/auth/icon-arrow-left.svg');
+const ARROW_LEFT = require('../../assets/images/ui/icon-arrow-left.svg');
 
 const SLIDES = [
   {
