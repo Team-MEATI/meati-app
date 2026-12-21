@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AuthButton } from '@/components/auth/auth-button';
 import { AuthColors } from '@/constants/auth-theme';
+import { FontFamily } from '@/constants/theme';
 
 // Figma: AU-10_Guest_Modal (402 x 874 기준) — 로그인 화면 위에 올라오는 하단 시트
 const MASCOT = require('../../assets/images/auth/guest-mascot.svg');
@@ -82,8 +83,8 @@ const styles = StyleSheet.create({
   header: { marginTop: 28.7, flexDirection: 'row', alignItems: 'center', gap: 29 },
   mascot: { width: 58.7, height: 57 },
   headerText: { flex: 1, gap: 3 },
-  title: { fontSize: 22, lineHeight: 27.3, fontWeight: '700', letterSpacing: -0.44, color: AuthColors.ink },
-  subtitle: { fontSize: 13, lineHeight: 18.2, letterSpacing: -0.065, color: '#7A6A5E' },
+  title: { fontSize: 22, lineHeight: 27.3, fontFamily: FontFamily.bold, letterSpacing: -0.44, color: AuthColors.ink },
+  subtitle: { fontFamily: FontFamily.regular, fontSize: 13, lineHeight: 18.2, letterSpacing: -0.065, color: '#7A6A5E' },
   list: {
     marginTop: 28,
     padding: 16,
@@ -97,10 +98,10 @@ const styles = StyleSheet.create({
   iconOk: { backgroundColor: '#FFEBE2' },
   iconLocked: { backgroundColor: '#E9E9E9' },
   icon: { width: 14, height: 14 },
-  rowLabel: { flex: 1, fontSize: 14, lineHeight: 16.8, color: AuthColors.ink },
+  rowLabel: { flex: 1, fontFamily: FontFamily.regular, fontSize: 14, lineHeight: 16.8, color: AuthColors.ink },
   rowLabelLocked: { color: '#A1A1A1' },
   badge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 20, backgroundColor: '#FDEBDF' },
-  badgeText: { fontSize: 11, lineHeight: 13.2, fontWeight: '600', color: AuthColors.primary },
+  badgeText: { fontSize: 11, lineHeight: 13.2, fontFamily: FontFamily.semiBold, color: AuthColors.primary },
   actions: { marginTop: 19, gap: 14 },
   guestButton: {
     height: 49,
@@ -111,5 +112,5 @@ const styles = StyleSheet.create({
     borderColor: AuthColors.fieldBorder,
     backgroundColor: AuthColors.white,
   },
-  guestLabel: { fontSize: 16, lineHeight: 20.5, fontWeight: '500', letterSpacing: -0.24, color: '#4E3F37' },
+  guestLabel: { fontSize: 16, lineHeight: 20.5, fontFamily: FontFamily.medium, letterSpacing: -0.24, color: '#4E3F37' },
 });

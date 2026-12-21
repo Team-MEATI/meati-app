@@ -1,10 +1,26 @@
+import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { useEffect } from 'react';
 
+import { FontAssets } from '@/constants/theme';
 // 웹 SSR 에서는 hydration 전까지 light 로 맞춰주는 훅을 쓴다. (react-native 의 useColorScheme 을 직접 쓰면 hydration 경고가 난다)
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
+// 폰트가 준비될 때까지 네이티브 스플래시를 유지한다 (글꼴이 바뀌며 깜빡이는 것 방지)
+SplashScreen.preventAutoHideAsync();
+
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const [fontsLoaded, fontError] = useFonts(FontAssets);
+
+  useEffect(() => {
+    // 로드에 실패해도 시스템 폰트로 앱은 띄운다
+    if (fontsLoaded || fontError) SplashScreen.hideAsync();
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) return null;
+
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack screenOptions={{ headerShown: false }}>

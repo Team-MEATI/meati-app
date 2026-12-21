@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AuthColors } from '@/constants/auth-theme';
+import { FontFamily } from '@/constants/theme';
 
 const CHECK = require('../../../assets/images/auth/icon-check.svg');
 
@@ -51,6 +52,6 @@ const styles = StyleSheet.create({
   },
   chipOk: { backgroundColor: AuthColors.successBackground },
   check: { width: 8.9, height: 8.9 },
-  label: { fontSize: 8.6, lineHeight: 10.3, fontWeight: '600', letterSpacing: -0.043, color: AuthColors.ruleText },
+  label: { fontSize: 8.6, lineHeight: 10.3, fontFamily: FontFamily.semiBold, letterSpacing: -0.043, color: AuthColors.ruleText },
   labelOk: { color: AuthColors.success },
 });

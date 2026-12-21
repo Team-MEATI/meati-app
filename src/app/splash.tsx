@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { BouncingDots } from '@/components/bouncing-dots';
 import { SplashLogo } from '@/components/splash-logo';
+import { FontFamily } from '@/constants/theme';
 
 // Figma: SP-01_Splash_Loading (402 x 874 기준)
 const BACKGROUND = '#FF590F';
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
   message: {
     textAlign: 'center',
     fontSize: 13,
-    fontWeight: 500,
+    fontFamily: FontFamily.medium,
     lineHeight: 15.6,
     letterSpacing: -0.065,
     color: '#FFFFFF',

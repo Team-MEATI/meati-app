@@ -9,8 +9,10 @@ import { AuthButton } from '@/components/auth/auth-button';
 import { AuthField } from '@/components/auth/auth-field';
 import { PasswordRules, isPasswordValid } from '@/components/auth/password-rules';
 import { AuthColors } from '@/constants/auth-theme';
+import { FontFamily } from '@/constants/theme';
 import { ApiError } from '@/lib/api';
 import { login, signup } from '@/lib/auth-api';
+import { showGoogleComingSoon } from '@/lib/google-auth';
 
 // Figma: AU-05_SignUp_Default ~ AU-08_SignUp_PwMismatch (402 x 874 기준)
 const FLAME = require('../../assets/images/auth/signup-flame.svg');
@@ -135,8 +137,8 @@ export default function SignUpScreen() {
               <View style={styles.line} />
             </View>
 
-            {/* TODO: Google 가입 연동 */}
-            <AuthButton variant="outline" label="Log in with Google" icon={GOOGLE} onPress={() => {}} />
+            {/* TODO(2차): Google 가입 연동. 1차 시연은 안내만 띄운다 */}
+            <AuthButton variant="outline" label="Log in with Google" icon={GOOGLE} onPress={showGoogleComingSoon} />
 
             <Text style={styles.switch}>
               Already have an account?{' '}
@@ -170,14 +172,14 @@ const styles = StyleSheet.create({
   },
   title: { alignItems: 'center', gap: 3 },
   flame: { width: 29.945, height: 31.614 },
-  heading: { fontSize: 16, lineHeight: 19.2, fontWeight: '700', letterSpacing: -0.08, color: AuthColors.ink },
-  subheading: { fontSize: 12, lineHeight: 14.4, letterSpacing: -0.06, color: AuthColors.secondaryText },
+  heading: { fontSize: 16, lineHeight: 19.2, fontFamily: FontFamily.bold, letterSpacing: -0.08, color: AuthColors.ink },
+  subheading: { fontFamily: FontFamily.regular, fontSize: 12, lineHeight: 14.4, letterSpacing: -0.06, color: AuthColors.secondaryText },
   form: { marginTop: 29, gap: 14 },
   errorText: {
     textAlign: 'right',
     fontSize: 11,
     lineHeight: 13.2,
-    fontWeight: '500',
+    fontFamily: FontFamily.medium,
     letterSpacing: -0.055,
     color: AuthColors.errorText,
     marginTop: -6,
@@ -185,12 +187,12 @@ const styles = StyleSheet.create({
   actions: { marginTop: 12, gap: 18 },
   divider: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   line: { flex: 1, height: 1, backgroundColor: AuthColors.dividerLine },
-  dividerText: { fontSize: 11, lineHeight: 13.2, fontWeight: '500', color: AuthColors.dividerText },
+  dividerText: { fontSize: 11, lineHeight: 13.2, fontFamily: FontFamily.medium, color: AuthColors.dividerText },
   switch: {
     textAlign: 'center',
     fontSize: 12,
     lineHeight: 14.4,
-    fontWeight: '500',
+    fontFamily: FontFamily.medium,
     letterSpacing: -0.06,
     color: AuthColors.secondaryText,
   },

@@ -8,8 +8,10 @@ import { AuthButton } from '@/components/auth/auth-button';
 import { AuthField } from '@/components/auth/auth-field';
 import { LoginHero } from '@/components/auth/login-hero';
 import { AuthColors } from '@/constants/auth-theme';
+import { FontFamily } from '@/constants/theme';
 import { ApiError } from '@/lib/api';
 import { login } from '@/lib/auth-api';
+import { showGoogleComingSoon } from '@/lib/google-auth';
 
 // Figma: AU-01_Login_Default ~ AU-04_Login_Error (402 x 874 기준)
 const STEAK = require('../../assets/images/auth/login-steak.png');
@@ -103,8 +105,8 @@ export default function LoginScreen() {
             </View>
 
             <View style={styles.socials}>
-              {/* TODO: Google 로그인 연동 */}
-              <AuthButton variant="outline" label="Continue with Google" icon={GOOGLE} onPress={() => {}} />
+              {/* TODO(2차): Google 로그인 연동. 1차 시연은 안내만 띄운다 */}
+              <AuthButton variant="outline" label="Continue with Google" icon={GOOGLE} onPress={showGoogleComingSoon} />
               <AuthButton
                 variant="outline"
                 label="Continue as Guest"
@@ -141,14 +143,14 @@ const styles = StyleSheet.create({
   },
   title: { alignItems: 'center', gap: 3 },
   steak: { width: 24, height: 30.2 },
-  heading: { fontSize: 16, lineHeight: 19.2, fontWeight: '700', letterSpacing: -0.08, color: AuthColors.ink },
-  subheading: { fontSize: 12, lineHeight: 14.4, letterSpacing: -0.06, color: AuthColors.secondaryText },
+  heading: { fontSize: 16, lineHeight: 19.2, fontFamily: FontFamily.bold, letterSpacing: -0.08, color: AuthColors.ink },
+  subheading: { fontFamily: FontFamily.regular, fontSize: 12, lineHeight: 14.4, letterSpacing: -0.06, color: AuthColors.secondaryText },
   form: { marginTop: 23, gap: 10 },
   forgot: {
     textAlign: 'right',
     fontSize: 11,
     lineHeight: 13.2,
-    fontWeight: '500',
+    fontFamily: FontFamily.medium,
     letterSpacing: -0.055,
     color: AuthColors.primary,
   },
@@ -156,20 +158,20 @@ const styles = StyleSheet.create({
     textAlign: 'right',
     fontSize: 11,
     lineHeight: 13.2,
-    fontWeight: '500',
+    fontFamily: FontFamily.medium,
     letterSpacing: -0.055,
     color: AuthColors.errorText,
   },
   actions: { marginTop: 23.5, gap: 18 },
   divider: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   line: { flex: 1, height: 1, backgroundColor: AuthColors.dividerLine },
-  dividerText: { fontSize: 11, lineHeight: 13.2, fontWeight: '500', color: AuthColors.dividerText },
+  dividerText: { fontSize: 11, lineHeight: 13.2, fontFamily: FontFamily.medium, color: AuthColors.dividerText },
   socials: { gap: 14 },
   switch: {
     textAlign: 'center',
     fontSize: 12,
     lineHeight: 14.4,
-    fontWeight: '500',
+    fontFamily: FontFamily.medium,
     letterSpacing: -0.06,
     color: AuthColors.secondaryText,
   },
