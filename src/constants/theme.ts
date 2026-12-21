@@ -17,6 +17,7 @@ const Raw = {
   cream: '#FFF9F2',
   warm: '#F3ECE3',
   maroon: '#5B1A20',
+  espresso: '#310C00',
   ink: '#231812',
   brown700: '#39322D',
   brown600: '#5A4F45',
@@ -48,6 +49,9 @@ export const Palette = {
   bgBrandSubtle: Raw.orange50,
   bgBrandTint: Raw.cream,
   bgMaroon: Raw.maroon,
+  bgBrandStrong: Raw.orange400,
+  /** 하단 탭바 알약 배경 */
+  bgNav: Raw.espresso,
   bgWarm: Raw.warm,
   bgSubtle: Raw.gray25,
   bgMuted: Raw.gray50,

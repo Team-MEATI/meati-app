@@ -17,6 +17,10 @@ const ICONS = {
   check: { source: require('../../../assets/images/ui/icon-check.svg'), ratio: 1.33 },
   'check-bold': { source: require('../../../assets/images/ui/icon-check-bold.svg'), ratio: 0.97 },
   meat: { source: require('../../../assets/images/ui/icon-meat.svg'), ratio: 0.9 },
+  'tab-home': { source: require('../../../assets/images/ui/icon-tab-home.svg'), ratio: 1 },
+  'tab-recipe': { source: require('../../../assets/images/ui/icon-tab-recipe.svg'), ratio: 1 },
+  'tab-community': { source: require('../../../assets/images/ui/icon-tab-community.svg'), ratio: 1 },
+  'tab-map': { source: require('../../../assets/images/ui/icon-tab-map.svg'), ratio: 1 },
 } as const;
 
 export type IconName = keyof typeof ICONS;

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button, Chip, Divider, HelperText, Modal, OptionCard, Tag, TextField } from '@/components/ui';
+import { Button, Chip, Divider, HelperText, Modal, OptionCard, TabBar, Tag, TextField, type TabKey } from '@/components/ui';
 import { Palette, Spacing, Typography } from '@/constants/theme';
 
 // 공통 컴포넌트 확인용 화면 (/ui-preview). 정상·에러·비활성 케이스를 한 번에 본다.
@@ -20,6 +20,8 @@ export default function UiPreview() {
   const [doneness, setDoneness] = useState('Medium Rare');
   const [modalOpen, setModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [tab, setTab] = useState<TabKey>('home');
+  const [scans, setScans] = useState(0);
 
   const emailError = email.length > 0 && !/^\S+@\S+\.\S+$/.test(email) ? 'Please enter a valid email.' : undefined;
   const toggleStore = (s: string) => setStores((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
@@ -95,6 +97,10 @@ export default function UiPreview() {
               onPress={() => setDoneness(d.title)}
             />
           ))}
+        </Section>
+
+        <Section title={`Tab Bar (scan ${scans})`}>
+          <TabBar activeTab={tab} onTabPress={setTab} onScanPress={() => setScans((n) => n + 1)} />
         </Section>
 
         <Section title="Modal">
