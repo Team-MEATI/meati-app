@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, type TextInputProps, View } from 'react-native';
 
 import { AuthColors } from '@/constants/auth-theme';
+import { FontFamily } from '@/constants/theme';
 
 const ICONS = {
   user: require('../../../assets/images/auth/icon-user-dark.svg'),
@@ -68,6 +69,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 0,
     outlineWidth: 0, // 웹 기본 포커스 테두리 제거
+    fontFamily: FontFamily.regular,
     fontSize: 14,
     lineHeight: 19.6,
     letterSpacing: -0.14,

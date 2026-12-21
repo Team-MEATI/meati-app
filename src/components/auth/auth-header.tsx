@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AuthColors } from '@/constants/auth-theme';
+import { FontFamily } from '@/constants/theme';
 
 const WORDMARK_BACK = require('../../../assets/images/splash/wordmark-back.png');
 const WORDMARK_FRONT = require('../../../assets/images/splash/wordmark-front.png');
@@ -26,7 +27,7 @@ const styles = StyleSheet.create({
     top: 60.7,
     fontSize: 9,
     lineHeight: 10.8,
-    fontWeight: '700',
+    fontFamily: FontFamily.bold,
     letterSpacing: -0.045,
     color: AuthColors.tagline,
   },

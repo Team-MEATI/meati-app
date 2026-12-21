@@ -2,6 +2,7 @@ import { Image, type ImageSource } from 'expo-image';
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
 
 import { AuthColors } from '@/constants/auth-theme';
+import { FontFamily } from '@/constants/theme';
 
 type Props = {
   label: string;
@@ -61,6 +62,6 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.85 },
   icon: { width: 20, height: 20 },
   label: { letterSpacing: -0.21 },
-  primaryLabel: { fontSize: 16, lineHeight: 20.5, fontWeight: '500', color: AuthColors.white },
-  outlineLabel: { fontSize: 14, lineHeight: 18, fontWeight: '500', color: AuthColors.ink },
+  primaryLabel: { fontSize: 16, lineHeight: 20.5, fontFamily: FontFamily.medium, color: AuthColors.white },
+  outlineLabel: { fontSize: 14, lineHeight: 18, fontFamily: FontFamily.medium, color: AuthColors.ink },
 });
