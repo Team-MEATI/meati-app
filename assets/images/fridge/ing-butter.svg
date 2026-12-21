@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="41.0198" height="41.0198" viewBox="0 0 41.0198 41.0198" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Art">
+<g id="Union" filter="url(#filter0_d_0_42)">
+<use xlink:href="#stroke0_0_42" fill="white"/>
+<mask id="stroke1_0_42" maskUnits="userSpaceOnUse" x="3.14685" y="8.96359" width="35" height="26" fill="black">
+<rect fill="white" x="3.14685" y="8.96359" width="35" height="26"/>
+<use xlink:href="#stroke0_0_42"/>
+</mask>
+<path d="M32.4935 25.6374C34.3813 25.6374 35.9123 27.1677 35.9125 29.0554C35.9125 30.9433 34.3814 32.4743 32.4935 32.4743H8.5658C6.67791 32.4743 5.14685 30.9433 5.14685 29.0554C5.14704 27.1677 6.67803 25.6374 8.5658 25.6374H32.4935ZM25.6576 11.9636L34.2025 17.0915V25.6364H8.5658V17.0915L25.6576 11.9636Z" stroke-width="4" stroke="white" mask="url(#stroke1_0_42)"/>
+</g>
+<path id="Vector" d="M32.474 25.6374H8.5458C6.65791 25.6374 5.12748 27.1678 5.12748 29.0557C5.12748 30.9436 6.65791 32.474 8.5458 32.474H32.474C34.3619 32.474 35.8924 30.9436 35.8924 29.0557C35.8924 27.1678 34.3619 25.6374 32.474 25.6374Z" fill="#E2D5C6"/>
+<path id="Vector_2" d="M8.5458 17.0916L25.6374 11.9641L34.1832 17.0916V25.6374H8.5458V17.0916Z" fill="#F7D57A"/>
+<path id="Vector_3" d="M8.5458 17.0916L25.6374 11.9641L34.1832 17.0916L17.0916 21.3645L8.5458 17.0916Z" fill="#FBE6A6"/>
+</g>
+<defs>
+<filter id="filter0_d_0_42" x="0.74685" y="9.39405" width="39.5656" height="29.4803" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="1.2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_42"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_42" result="shape"/>
+</filter>
+<path id="stroke0_0_42" d="M32.4935 25.6374C34.3813 25.6374 35.9123 27.1677 35.9125 29.0554C35.9125 30.9433 34.3814 32.4743 32.4935 32.4743H8.5658C6.67791 32.4743 5.14685 30.9433 5.14685 29.0554C5.14704 27.1677 6.67803 25.6374 8.5658 25.6374H32.4935ZM25.6576 11.9636L34.2025 17.0915V25.6364H8.5658V17.0915L25.6576 11.9636Z"/>
+</defs>
+</svg>
