@@ -12,6 +12,7 @@ import { FontFamily } from '@/constants/theme';
 import { ApiError } from '@/lib/api';
 import { login } from '@/lib/auth-api';
 import { showGoogleComingSoon } from '@/lib/google-auth';
+import { routeAfterAuth } from '@/lib/post-auth';
 
 // Figma: AU-01_Login_Default ~ AU-04_Login_Error (402 x 874 기준)
 const STEAK = require('../../assets/images/auth/login-steak.png');
@@ -35,7 +36,8 @@ export default function LoginScreen() {
     setError(null);
     try {
       await login(email.trim(), password);
-      router.replace('/home');
+      // GET /users/me 로 설문 여부를 보고 OB-04 또는 홈으로 보낸다 (이슈 #48)
+      await routeAfterAuth();
     } catch (e) {
       // 입력값은 유지하고 에러 메시지만 노출한다 (Flow 1: AU-E 로그인 에러)
       setError(e instanceof ApiError && e.status === 401 ? 'Wrong password. Please try again.' : (e as Error).message);
