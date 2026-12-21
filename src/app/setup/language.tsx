@@ -12,7 +12,7 @@ import { getOnboardingDraft, updateOnboardingDraft } from '@/lib/onboarding-draf
 import type { Language } from '@/lib/users-api';
 
 // Figma: OB-04_Lang_Default (목록 열림, 미선택) / OB-04_Lang_Selected (닫힘 + 환율 미리보기)
-// 언어 1개를 골라야 Next 가 활성화된다. (이슈 #49)
+// 언어 1개를 골라야 Next 가 활성화된다. (이슈 #25)
 // 가격·환율 API 는 아직 없어서 미리보기 값은 예시로 고정한다. (API 명세서 "아직 없는 API")
 const SEARCH = require('../../../assets/images/onboarding/icon-search.svg');
 // 드롭다운 화살표는 로그인 화면의 꺾쇠 에셋을 돌려서 쓴다

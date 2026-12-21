@@ -36,7 +36,7 @@ export default function LoginScreen() {
     setError(null);
     try {
       await login(email.trim(), password);
-      // GET /users/me 로 설문 여부를 보고 OB-04 또는 홈으로 보낸다 (이슈 #48)
+      // GET /users/me 로 설문 여부를 보고 OB-04 또는 홈으로 보낸다 (이슈 #24)
       await routeAfterAuth();
     } catch (e) {
       // 입력값은 유지하고 에러 메시지만 노출한다 (Flow 1: AU-E 로그인 에러)

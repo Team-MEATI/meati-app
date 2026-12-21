@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TabBar, type TabKey } from '@/components/ui';
 
 /**
- * 하단 탭 네비게이션 (이슈 #27)
+ * 하단 탭 네비게이션 (이슈 #2)
  * 홈 · 레시피 · [가운데 스캔] · 커뮤니티 · 맵
  *
  * - 탭 4개는 이 폴더의 home / recipe / community / map 화면으로 전환된다. (URL 은 /home, /recipe ...)

@@ -11,7 +11,7 @@ export const HOME_ROUTE: Href = '/home';
 export const SETUP_ROUTE: Href = '/setup/language';
 
 /**
- * 로그인·회원가입 성공 후(또는 토큰이 있는 상태로 앱을 켰을 때) 어디로 갈지 정한다. (이슈 #48)
+ * 로그인·회원가입 성공 후(또는 토큰이 있는 상태로 앱을 켰을 때) 어디로 갈지 정한다. (이슈 #24)
  *
  * GET /users/me 의 onboardingCompleted
  *   - false → OB-04 언어 선택 (취향 설문 시작)
