@@ -1,14 +1,27 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AuthButton } from '@/components/auth/auth-button';
 import { WelcomeArt } from '@/components/auth/welcome-art';
 import { FontFamily } from '@/constants/theme';
+import { routeAfterAuth } from '@/lib/post-auth';
 
 // Figma: AU-09_Welcome (가입 완료 후 환영 화면)
+// 회원가입 → 자동 로그인 → 이 화면 → GET /users/me 로 설문 여부 확인 (신규 가입자는 OB-04 로 간다)
 export default function WelcomeScreen() {
+  const [loading, setLoading] = useState(false);
+
+  async function onStart() {
+    setLoading(true);
+    try {
+      await routeAfterAuth();
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <LinearGradient colors={['#FF824A', '#FFF0E9']} style={styles.root}>
       <StatusBar style="dark" />
@@ -20,7 +33,7 @@ export default function WelcomeScreen() {
       </View>
 
       <View style={styles.footer}>
-        <AuthButton label="Start Exploring" onPress={() => router.replace('/home')} />
+        <AuthButton label="Start Exploring" onPress={onStart} loading={loading} />
       </View>
     </LinearGradient>
   );

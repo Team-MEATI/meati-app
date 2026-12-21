@@ -24,6 +24,10 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack screenOptions={{ headerShown: false }}>
+        {/* 하단 탭 (홈·레시피·커뮤니티·맵). 뒤로 가기로 로그인/온보딩에 돌아가지 않도록 replace 로 진입한다 */}
+        <Stack.Screen name="(tabs)" />
+        {/* 탭 바 가운데 스캔 버튼 → 탭 바 없이 아래에서 올라온다 (아래로 쓸어서 닫기) */}
+        <Stack.Screen name="scan" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
         {/* 로그인 화면 위에 반투명으로 올라오는 하단 시트 */}
         <Stack.Screen
           name="guest-modal"
