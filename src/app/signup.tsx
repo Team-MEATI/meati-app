@@ -17,7 +17,7 @@ import { showGoogleComingSoon } from '@/lib/google-auth';
 // Figma: AU-05_SignUp_Default ~ AU-08_SignUp_PwMismatch (402 x 874 기준)
 const FLAME = require('../../assets/images/auth/signup-flame.svg');
 const GOOGLE = require('../../assets/images/auth/icon-google.svg');
-const ARROW_LEFT = require('../../assets/images/auth/icon-arrow-left.svg');
+const ARROW_LEFT = require('../../assets/images/ui/icon-arrow-left.svg');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

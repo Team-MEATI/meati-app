@@ -8,8 +8,9 @@ import { FontFamily } from '@/constants/theme';
 
 // Figma: AU-10_Guest_Modal (402 x 874 기준) — 로그인 화면 위에 올라오는 하단 시트
 const MASCOT = require('../../assets/images/auth/guest-mascot.svg');
-const CHECK = require('../../assets/images/auth/icon-check-orange.svg');
-const LOCK = require('../../assets/images/auth/icon-lock-gray.svg');
+// 공통 아이콘을 색만 바꿔 쓴다
+const CHECK = require('../../assets/images/ui/icon-check.svg');
+const LOCK = require('../../assets/images/ui/icon-lock.svg');
 
 const FEATURES = [
   { label: 'Scan meat labels', locked: false },
@@ -42,7 +43,12 @@ export default function GuestModal() {
           {FEATURES.map((f) => (
             <View key={f.label} style={styles.row}>
               <View style={[styles.iconWrap, f.locked ? styles.iconLocked : styles.iconOk]}>
-                <Image source={f.locked ? LOCK : CHECK} contentFit="contain" style={styles.icon} />
+                <Image
+                  source={f.locked ? LOCK : CHECK}
+                  contentFit="contain"
+                  tintColor={f.locked ? '#787878' : '#FF590F'}
+                  style={styles.icon}
+                />
               </View>
               <Text style={[styles.rowLabel, f.locked && styles.rowLabelLocked]}>{f.label}</Text>
               {f.locked && (

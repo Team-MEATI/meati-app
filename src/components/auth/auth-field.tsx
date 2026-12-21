@@ -7,12 +7,13 @@ import { FontFamily } from '@/constants/theme';
 
 const ICONS = {
   user: require('../../../assets/images/auth/icon-user-dark.svg'),
-  mail: require('../../../assets/images/auth/icon-mail-dark.svg'),
-  lock: require('../../../assets/images/auth/icon-lock-dark.svg'),
-  mailMuted: require('../../../assets/images/auth/icon-mail-muted.svg'),
-  lockMuted: require('../../../assets/images/auth/icon-lock-muted.svg'),
+  mail: require('../../../assets/images/ui/icon-mail.svg'),
+  lock: require('../../../assets/images/ui/icon-lock.svg'),
 };
-const EYE = require('../../../assets/images/auth/icon-eye.svg');
+const EYE = require('../../../assets/images/ui/icon-eye.svg');
+// 메일·자물쇠는 같은 아이콘을 색만 바꿔 쓴다 (입력 전 연한색 / 입력 후 진한색)
+const ICON_DARK = '#5A4F45';
+const ICON_MUTED = '#A89A8E';
 
 type Props = TextInputProps & {
   icon: 'user' | 'mail' | 'lock';
@@ -25,11 +26,12 @@ export function AuthField({ icon, secure, invalid, value, style, ...rest }: Prop
   const [hidden, setHidden] = useState(true);
   const filled = !!value;
   // 시안: 비어 있으면 연한 아이콘, 입력되면 진한 아이콘
-  const source = filled ? ICONS[icon] : icon === 'lock' ? ICONS.lockMuted : icon === 'mail' ? ICONS.mailMuted : ICONS.user;
+  // user 는 원본 색 그대로(시안에 연한 버전 없음)
+  const tint = icon === 'user' ? undefined : filled ? ICON_DARK : ICON_MUTED;
 
   return (
     <View style={[styles.field, invalid && styles.invalid]}>
-      <Image source={source} contentFit="contain" style={styles.icon} />
+      <Image source={ICONS[icon]} contentFit="contain" tintColor={tint} style={styles.icon} />
       <TextInput
         {...rest}
         value={value}
