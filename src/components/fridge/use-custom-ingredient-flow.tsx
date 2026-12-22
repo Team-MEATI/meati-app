@@ -9,8 +9,8 @@ import { AddedModal } from './fridge-dialog';
 
 /** 고른 재료 이름으로 레시피 탭을 연다 */
 export function openRecipes(names: string[]) {
-  // TODO: RC-00 레시피 목록(재료로 거르기) 구현 시 이 값을 받아 쓴다. 목록 API(GET /recipes)는 아직 없음
-  router.navigate({ pathname: '/recipe', params: { ingredients: names.join(',') } });
+  // at: 같은 재료로 다시 열어도 레시피 탭이 새 요청으로 알아보게 한다
+  router.navigate({ pathname: '/recipe', params: { ingredients: names.join(','), at: String(Date.now()) } });
 }
 
 /**
