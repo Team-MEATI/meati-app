@@ -28,6 +28,14 @@
           "cameraPermission": "Needed to scan meat labels.",
           "recordAudioAndroid": false
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Needed to pick a meat label photo from your gallery.",
+          "cameraPermission": "Needed to scan meat labels.",
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

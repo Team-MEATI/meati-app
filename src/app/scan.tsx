@@ -1,5 +1,6 @@
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Image } from 'expo-image';
+import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
@@ -83,6 +84,20 @@ export default function ScanScreen() {
     }
   };
 
+  // 갤러리에서 라벨 사진 고르기 — 시스템 사진 선택기를 써서 별도 권한 요청 없이 동작한다
+  const pickFromGallery = async () => {
+    if (capturing) return;
+    setCapturing(true);
+    try {
+      const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.7 });
+      if (!picked.canceled && picked.assets[0]) analyze(picked.assets[0].uri);
+    } catch (e) {
+      console.warn('[scan] pickFromGallery failed', e);
+    } finally {
+      setCapturing(false);
+    }
+  };
+
   return (
     <View style={styles.root}>
       <StatusBar style="light" />
@@ -158,8 +173,12 @@ export default function ScanScreen() {
 
         <View style={styles.controls}>
           <View style={styles.control}>
-            {/* TODO: 갤러리에서 라벨 사진 고르기 */}
-            <Pressable accessibilityRole="button" accessibilityLabel="Gallery" style={styles.iconBtnLg}>
+            <Pressable
+              onPress={pickFromGallery}
+              disabled={capturing}
+              accessibilityRole="button"
+              accessibilityLabel="Gallery"
+              style={({ pressed }) => [styles.iconBtnLg, pressed && styles.dimmed]}>
               <Image source={ASSETS.image} style={{ width: 18.52, height: 16.68 }} />
             </Pressable>
           </View>
