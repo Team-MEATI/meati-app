@@ -21,7 +21,22 @@
           "backgroundColor": "#FF590F"
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Needed to scan meat labels.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Needed to pick a meat label photo from your gallery.",
+          "cameraPermission": "Needed to scan meat labels.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
