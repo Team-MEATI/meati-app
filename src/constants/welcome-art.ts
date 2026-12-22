@@ -9,7 +9,8 @@ export const WELCOME_SOURCES = {
   // 색종이 조각은 공통 모양 2개에 색(tint)만 입혀 쓴다
   'confetti': require('../../assets/images/shared/confetti.svg'),
   'confetti-dot': require('../../assets/images/shared/confetti-dot.svg'),
-  'duo': require('../../assets/images/welcome/duo.svg'),
+  // iOS 는 SVG 안의 <pattern> 이미지를 그리지 못해 PNG(4배)로 쓴다
+  'duo': require('../../assets/images/welcome/duo.png'),
   'flame': require('../../assets/images/welcome/flame.svg'),
   'glasses': require('../../assets/images/welcome/glasses.svg'),
   'steak': require('../../assets/images/welcome/steak.svg'),

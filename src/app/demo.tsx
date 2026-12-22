@@ -26,7 +26,7 @@ const SHORTCUTS: { label: string; href: Href }[] = [
   { label: 'OB-01~03 온보딩 인트로', href: '/onboarding' },
   { label: 'AU-01 로그인', href: '/login' },
   { label: 'AU-05 회원가입', href: '/signup' },
-  { label: 'AU-09 가입 완료', href: '/welcome' },
+  { label: 'AU-09 환영 (설문 완료)', href: '/welcome' },
   { label: 'OB-04 언어 선택', href: '/setup/language' },
   { label: 'OB-05 굽기 취향', href: '/setup/doneness' },
   { label: 'OB-06 마트 선택', href: '/setup/mart' },

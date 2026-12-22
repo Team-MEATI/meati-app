@@ -12,6 +12,7 @@ import { AuthColors } from '@/constants/auth-theme';
 import { FontFamily } from '@/constants/theme';
 import { ApiError } from '@/lib/api';
 import { login, signup } from '@/lib/auth-api';
+import { routeAfterAuth } from '@/lib/post-auth';
 import { showGoogleComingSoon } from '@/lib/google-auth';
 
 // Figma: AU-05_SignUp_Default ~ AU-08_SignUp_PwMismatch (402 x 874 기준)
@@ -50,9 +51,9 @@ export default function SignUpScreen() {
     setSubmitError(null);
     try {
       await signup(nickname.trim(), email.trim(), password);
-      // 가입 직후 바로 로그인 (AU-09 Welcome 화면은 추후 연결)
+      // 가입 직후 바로 로그인 → 취향 설문(OB-04~06) → AU-09 Welcome → 홈
       await login(email.trim(), password);
-      router.replace('/welcome');
+      await routeAfterAuth();
     } catch (e) {
       setSubmitError(e instanceof ApiError ? e.message : 'Something went wrong.');
     } finally {
