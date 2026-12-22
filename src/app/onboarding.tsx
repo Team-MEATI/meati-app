@@ -105,18 +105,13 @@ export default function OnboardingScreen() {
         ))}
       </ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 16) + (isLast ? 14 : 10) }]}>
+      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 16) + 10 }]}>
         <View style={styles.indicator} accessibilityLabel={`Page ${page + 1} of ${SLIDES.length}`}>
           {SLIDES.map((s, i) => (
             <View key={s.title} style={i === page ? styles.dotActive : styles.dot} />
           ))}
         </View>
-        <Button label={isLast ? 'Get Started' : 'Next'} onPress={() => (isLast ? finish('/signup') : goTo(page + 1))} />
-        {isLast && (
-          <Text style={styles.login} onPress={() => finish('/login')} accessibilityRole="link">
-            Log in
-          </Text>
-        )}
+        <Button label={isLast ? 'Get Started' : 'Next'} onPress={() => (isLast ? finish('/login') : goTo(page + 1))} />
       </View>
     </View>
   );
@@ -161,12 +156,4 @@ const styles = StyleSheet.create({
   indicator: { flexDirection: 'row', alignItems: 'center', gap: 4.7 },
   dot: { width: 6.27, height: 6.27, borderRadius: 3.135, backgroundColor: '#E7E7E7' },
   dotActive: { width: 15.58, height: 6.27, borderRadius: 3.135, backgroundColor: Palette.bgBrand },
-  login: {
-    marginTop: -9.5, // 버튼과 14.5 간격 (footer gap 24 에서 보정)
-    fontFamily: FontFamily.medium,
-    fontSize: 14,
-    lineHeight: 16.8,
-    color: '#878787',
-    textDecorationLine: 'underline',
-  },
 });

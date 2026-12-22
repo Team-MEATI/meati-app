@@ -12,12 +12,12 @@ import { ApiError } from '@/lib/api';
 import { DEMO_MODE } from '@/lib/demo';
 import { getOnboardingDraft, resetOnboardingDraft, toPreferences, updateOnboardingDraft } from '@/lib/onboarding-draft';
 import { ALL_MARTS, DONENESS_OPTIONS, MART_ROWS } from '@/lib/onboarding-options';
-import { HOME_ROUTE } from '@/lib/post-auth';
+import { WELCOME_ROUTE } from '@/lib/post-auth';
 import { savePreferences } from '@/lib/users-api';
 
 // Figma: OB-06_Mart_Default / OB-06_Mart_Selected (이슈 #27)
 // 마트를 1곳 이상 고르면 버튼이 "Start MEAT!" 로 바뀌고,
-// 누르면 OB-04~06 에서 고른 값을 PATCH /users/me/preferences 로 한 번에 저장한 뒤 홈으로 간다.
+// 누르면 OB-04~06 에서 고른 값을 PATCH /users/me/preferences 로 한 번에 저장한 뒤 환영 화면(AU-09)으로 간다.
 export default function MartScreen() {
   const insets = useSafeAreaInsets();
   const draft = getOnboardingDraft();
@@ -55,15 +55,15 @@ export default function MartScreen() {
     try {
       await savePreferences(prefs);
       resetOnboardingDraft();
-      router.replace(HOME_ROUTE);
+      router.replace(WELCOME_ROUTE);
     } catch (e) {
       // 401 은 api.ts 가 이미 토큰을 지우고 로그인 화면으로 보냈다
       if (e instanceof ApiError && e.status === 401) return;
       if (DEMO_MODE) {
-        // 시연 중에는 서버 문제로 흐름이 막히지 않도록 그대로 홈으로 보낸다
+        // 시연 중에는 서버 문제로 흐름이 막히지 않도록 그대로 환영 화면으로 보낸다
         console.log('[demo] PATCH /users/me/preferences 실패:', (e as Error).message);
         resetOnboardingDraft();
-        router.replace(HOME_ROUTE);
+        router.replace(WELCOME_ROUTE);
         return;
       }
       setError("Couldn't save your preferences. Please try again.");

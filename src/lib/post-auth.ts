@@ -7,6 +7,8 @@ import { fetchMyProfile } from './users-api';
 
 /** 설문이 끝난 사용자가 가는 "원래 화면" */
 export const HOME_ROUTE: Href = '/home';
+/** 취향 설문을 마치면 나오는 환영 화면 (AU-09). 버튼을 누르면 홈으로 간다 */
+export const WELCOME_ROUTE: Href = '/welcome';
 /** 취향 설문 첫 화면 (OB-04 언어 선택) */
 export const SETUP_ROUTE: Href = '/setup/language';
 

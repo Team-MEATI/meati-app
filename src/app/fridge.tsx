@@ -15,8 +15,8 @@ import { fridge, useFridge, type FridgeCategory } from '@/lib/fridge-store';
  * My Fridge — 홈의 냉장고 카드 / Add ingredients 버튼으로 진입
  * - FR-01 Default (Figma 28:2357): 그리드는 내 냉장고에 이미 넣은 재료. 카테고리로 거른다.
  * - FR-02 Selected (28:2815): 재료를 누르면 선택 → 선택 칩 + 하단 "See N Recipes"
- * - FR-03 Clear Modal (28:3050): Remove all → 고른 재료를 냉장고에서 지운다
- * - Deselect all (시안 없음): 냉장고는 그대로 두고 선택만 모두 푼다
+ * - Deselect All: 냉장고는 그대로 두고 선택만 모두 푼다
+ * - 휴지통 버튼 → FR-03 Clear Modal (28:3050): 고른 재료를 냉장고에서 지운다. 고른 재료가 없으면 눌리지 않는다
  * - 검색창을 누르면 검색 화면(FR-04/05, /fridge-search)으로 바뀐다
  * - + 버튼 → FR-06 Custom Sheet → FR-07 Added Modal
  */
@@ -28,6 +28,7 @@ const icons = {
   back: require('../../assets/images/ui/icon-arrow-left.svg'),
   plus: require('../../assets/images/fridge/icon-plus.svg'),
   search: require('../../assets/images/fridge/icon-search.svg'),
+  trash: require('../../assets/images/fridge/icon-trash.svg'),
   chipCancel: require('../../assets/images/fridge/icon-cancel-chip.svg'),
   check: require('../../assets/images/ui/icon-check.svg'),
 };
@@ -120,24 +121,37 @@ export default function FridgeScreen() {
         </ScrollView>
 
         {/* In Your Fridge */}
-        <View style={[styles.label, hasSelection && styles.labelSelected]}>
-          <Text style={[styles.labelText, hasSelection && styles.labelTextSelected]}>
-            {hasSelection ? 'Selected' : 'Selecting Ingredients'}
-          </Text>
-          <View style={styles.sticker}>
-            <Text style={styles.stickerText}>{selectedItems.length}</Text>
-          </View>
-          {hasSelection && (
-            <View style={styles.labelActions}>
-              {/* 시안에 없는 보조 동작: 냉장고에서 지우지 않고 선택만 모두 푼다 */}
-              <Pressable onPress={fridge.clearSelected} accessibilityRole="button" hitSlop={10}>
-                <Text style={[styles.removeAllText, styles.deselectText]}>Deselect all</Text>
-              </Pressable>
-              <Pressable onPress={() => setClearOpen(true)} accessibilityRole="button" hitSlop={10}>
-                <Text style={styles.removeAllText}>Remove all</Text>
-              </Pressable>
+        <View style={styles.section}>
+          <View style={[styles.label, hasSelection && styles.labelSelected]}>
+            <Text style={[styles.labelText, hasSelection && styles.labelTextSelected]}>
+              {hasSelection ? 'Selected' : 'Selecting Ingredients'}
+            </Text>
+            <View style={styles.sticker}>
+              <Text style={styles.stickerText}>{selectedItems.length}</Text>
             </View>
-          )}
+            {/* 선택만 모두 푼다 (냉장고 재료는 그대로) */}
+            {hasSelection && (
+              <Pressable
+                onPress={fridge.clearSelected}
+                accessibilityRole="button"
+                hitSlop={10}
+                style={styles.deselect}
+              >
+                <Text style={styles.deselectText}>Deselect All</Text>
+              </Pressable>
+            )}
+          </View>
+          {/* 고른 재료를 냉장고에서 지운다 (확인 모달을 거친다) */}
+          <Pressable
+            onPress={() => setClearOpen(true)}
+            disabled={!hasSelection}
+            accessibilityRole="button"
+            accessibilityLabel="Remove selected ingredients from fridge"
+            hitSlop={8}
+            style={({ pressed }) => [styles.trash, pressed && styles.pressed]}
+          >
+            <Image source={icons.trash} style={styles.trashIcon} />
+          </Pressable>
         </View>
 
         {/* FR-02 고른 재료 칩: 누르면 선택에서 뺀다 */}
@@ -289,9 +303,11 @@ const styles = StyleSheet.create({
   },
   chipTextOn: { color: Palette.textOnBrand },
 
+  // 휴지통은 선택 여부와 상관없이 칩 아래 13 에 고정하고, 라벨만 선택 시 21 내려간다
+  section: { marginTop: 13, minHeight: 27 },
   // 기본: 칩 아래 16.5 / 선택: 37.5 (시안 240 → 261)
-  label: { marginTop: 16.5, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  labelSelected: { marginTop: 37.5 },
+  label: { paddingTop: 3.5, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  labelSelected: { paddingTop: 24.5 },
   labelText: {
     fontFamily: FontFamily.regular,
     fontSize: 14,
@@ -310,15 +326,26 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.bgBrand,
   },
   stickerText: { fontFamily: FontFamily.semiBold, fontSize: 11, lineHeight: 13.2, color: Palette.textOnBrand },
-  labelActions: { marginLeft: 'auto', marginRight: 1.5, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  removeAllText: {
+  deselect: { marginLeft: 12 },
+  deselectText: {
     fontFamily: FontFamily.medium,
     fontSize: 10,
     lineHeight: 12,
     color: Palette.textBrand,
     textDecorationLine: 'underline',
   },
-  deselectText: { color: Palette.textMuted },
+  trash: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    width: 27,
+    height: 27,
+    borderRadius: 13.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Palette.bgBrand,
+  },
+  trashIcon: { width: 18, height: 18 },
 
   selectedRow: { marginTop: 17, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   selectedChip: {
@@ -341,8 +368,8 @@ const styles = StyleSheet.create({
   },
   chipCancel: { width: 14, height: 14 },
 
-  // 기본: 라벨 아래 22 (시안 280) / 선택: 칩 아래 11 (시안 343)
-  grid: { marginTop: 22, flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  // 기본: 라벨 아래 22 = 휴지통 아래 18.5 (시안 280) / 선택: 칩 아래 11 (시안 343)
+  grid: { marginTop: 18.5, flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   gridSelected: { marginTop: 11 },
   tile: {
     // 3열: (100% - 간격 2개) / 3
