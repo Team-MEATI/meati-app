@@ -28,6 +28,9 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         {/* 탭 바 가운데 스캔 버튼 → 탭 바 없이 아래에서 올라온다 (아래로 쓸어서 닫기) */}
         <Stack.Screen name="scan" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+        {/* 촬영 후 분석 → 결과. 스캔 모달 위에 쌓여야 해서 모달 계열로 띄운다 */}
+        <Stack.Screen name="scan-analyzing" options={{ presentation: 'fullScreenModal', animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="scan-result" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
         {/* 로그인 화면 위에 반투명으로 올라오는 하단 시트 */}
         <Stack.Screen
           name="guest-modal"
