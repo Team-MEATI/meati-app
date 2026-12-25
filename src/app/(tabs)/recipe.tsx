@@ -1,10 +1,11 @@
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FridgeError } from '@/components/fridge/fridge-error';
 import { IngredientArt } from '@/components/fridge/ingredient-art';
 import { FilterChip, FilterStrip, RecipeRow, StripItem, ToolArt } from '@/components/recipe/recipe-parts';
 import { Button } from '@/components/ui';
@@ -12,12 +13,13 @@ import { FontFamily, Palette, Typography } from '@/constants/theme';
 import { useFridge } from '@/lib/fridge-store';
 import {
   FILTER_INGREDIENTS,
-  RECIPES,
   findRecipes,
+  loadRecipes,
   nameKey,
   type FridgeSort,
   type RecipeCut,
   type RecipeFilter,
+  type RecipeListItem,
   type ToolKey,
 } from '@/lib/recipe-catalog';
 import type { Difficulty } from '@/lib/recipes-api';
@@ -62,6 +64,24 @@ export default function RecipeScreen() {
   const { items } = useFridge();
   const params = useLocalSearchParams<{ ingredients?: string; at?: string }>();
 
+  /** 아직 불러오는 중이면 null */
+  const [all, setAll] = useState<RecipeListItem[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(
+    () =>
+      loadRecipes().then(setAll, () => {
+        setFailed(true);
+      }),
+    [],
+  );
+  useEffect(() => {
+    load();
+  }, [load]);
+  const retry = () => {
+    setFailed(false);
+    load();
+  };
+
   const [filter, setFilter] = useState(NO_FILTER);
   const [sort, setSort] = useState<FridgeSort>('high');
   /** 냉장고에서 골라 온 재료 중 기본 7개에 없는 것. 고른 게 바로 보이도록 재료 줄 맨 앞에 둔다 */
@@ -89,12 +109,12 @@ export default function RecipeScreen() {
   const recipes = useMemo(
     () =>
       findRecipes(
-        RECIPES,
+        all ?? [],
         filter,
         items.map((it) => it.name),
         sort,
       ),
-    [filter, items, sort],
+    [all, filter, items, sort],
   );
 
   return (
@@ -228,8 +248,10 @@ export default function RecipeScreen() {
               onPress={() => router.push({ pathname: '/recipes/[id]', params: { id: r.id } })}
             />
           ))}
-          {/* 시안에 없는 상태: 조건에 맞는 레시피가 없을 때 */}
-          {recipes.length === 0 && (
+          {/* 시안에 없는 상태: 불러오는 중 · 실패 · 조건에 맞는 레시피가 없을 때 */}
+          {!all && !failed && <ActivityIndicator color={Palette.bgBrand} style={styles.loading} />}
+          {failed && <FridgeError message="Couldn't load recipes." onRetry={retry} />}
+          {all && recipes.length === 0 && (
             <View style={styles.empty}>
               <Text style={styles.emptyTitle}>No recipes found</Text>
               <Text style={styles.emptyText}>Try changing or clearing your filters.</Text>
@@ -317,6 +339,7 @@ const styles = StyleSheet.create({
   strips: { marginTop: 15, marginHorizontal: H_PADDING, gap: 11 },
   list: { marginTop: 15, marginHorizontal: H_PADDING, gap: 12 },
 
+  loading: { paddingVertical: 48 },
   empty: { alignItems: 'center', gap: 6, paddingVertical: 48 },
   emptyTitle: { ...Typography.heading16Bold, color: Palette.textPrimary },
   emptyText: { ...Typography.body13Regular, color: Palette.textSecondary },
