@@ -1,11 +1,12 @@
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ClearFridgeModal } from '@/components/fridge/fridge-dialog';
+import { FridgeError } from '@/components/fridge/fridge-error';
 import { IngredientArt } from '@/components/fridge/ingredient-art';
 import { openRecipes, useCustomIngredientFlow } from '@/components/fridge/use-custom-ingredient-flow';
 import { FontFamily, Palette } from '@/constants/theme';
@@ -38,9 +39,16 @@ const TILE_HEIGHT = 94.5;
 
 export default function FridgeScreen() {
   const insets = useSafeAreaInsets();
-  const { items, selected } = useFridge();
+  const { loaded, items, selected, error } = useFridge();
   const [category, setCategory] = useState<Category>('All');
   const [clearOpen, setClearOpen] = useState(false);
+
+  // 화면에 들어올 때마다 서버 값으로 맞춘다 (다른 기기에서 바꾼 것 반영)
+  useFocusEffect(
+    useCallback(() => {
+      fridge.refresh();
+    }, []),
+  );
 
   const goSearch = () => router.push('/fridge-search');
   const flow = useCustomIngredientFlow({ onAddMore: goSearch });
@@ -171,6 +179,14 @@ export default function FridgeScreen() {
               </Pressable>
             ))}
           </View>
+        )}
+
+        {!!error && <FridgeError message={error} onRetry={fridge.refresh} style={styles.error} />}
+        {!loaded && <ActivityIndicator color={Palette.bgBrand} style={styles.notice} />}
+        {loaded && !error && visible.length === 0 && (
+          <Text style={[styles.notice, styles.emptyText]}>
+            {items.length === 0 ? 'Your fridge is empty.\nSearch or tap + to add ingredients.' : 'No ingredients here yet.'}
+          </Text>
         )}
 
         <View style={[styles.grid, hasSelection && styles.gridSelected]}>
@@ -367,6 +383,16 @@ const styles = StyleSheet.create({
     color: Palette.textPrimary,
   },
   chipCancel: { width: 14, height: 14 },
+
+  error: { marginTop: 18.5 },
+  notice: { marginTop: 60 },
+  emptyText: {
+    fontFamily: FontFamily.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    textAlign: 'center',
+    color: Palette.textSecondary,
+  },
 
   // 기본: 라벨 아래 22 = 휴지통 아래 18.5 (시안 280) / 선택: 칩 아래 11 (시안 343)
   grid: { marginTop: 18.5, flexDirection: 'row', flexWrap: 'wrap', gap: 10 },

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FridgeError } from '@/components/fridge/fridge-error';
 import { IngredientArt } from '@/components/fridge/ingredient-art';
 import { useCustomIngredientFlow } from '@/components/fridge/use-custom-ingredient-flow';
 import { FontFamily, Palette } from '@/constants/theme';
@@ -31,7 +32,7 @@ const H_PADDING = 20;
 
 export default function FridgeSearchScreen() {
   const insets = useSafeAreaInsets();
-  const { items } = useFridge();
+  const { items, error } = useFridge();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<{ q: string; list: CatalogIngredient[] }>({ q: '', list: [] });
@@ -118,6 +119,8 @@ export default function FridgeSearchScreen() {
           </Pressable>
         )}
       </View>
+
+      {!!error && <FridgeError message={error} onRetry={fridge.refresh} style={styles.error} />}
 
       {ready && result.list.length > 0 && (
         <ScrollView
@@ -207,6 +210,7 @@ function Highlight({ name, query }: { name: string; query: string }) {
 }
 
 const styles = StyleSheet.create({
+  error: { marginTop: 12, marginHorizontal: H_PADDING },
   screen: { flex: 1, backgroundColor: '#FEFEFE' },
   pressed: { opacity: 0.85 },
 

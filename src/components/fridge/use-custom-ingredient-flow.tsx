@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { fridge, makeCustomId, type FridgeItem } from '@/lib/fridge-store';
+import { fridge, itemIdFor, type FridgeItem } from '@/lib/fridge-store';
 
 import { AddIngredientSheet } from './add-ingredient-sheet';
 import { AddedModal } from './fridge-dialog';
@@ -21,9 +21,17 @@ export function useCustomIngredientFlow({ onAddMore }: { onAddMore: () => void }
   const [sheet, setSheet] = useState({ open: false, name: '', seq: 0 });
   const [added, setAdded] = useState<FridgeItem | null>(null);
   const pending = useRef<FridgeItem | null>(null);
+  /** 지금 열려 있는 시트 번호. 저장을 기다리는 사이 닫았는지 확인한다 */
+  const openSeq = useRef<number | null>(null);
 
-  const open = (name = '') => setSheet((s) => ({ open: true, name, seq: s.seq + 1 }));
-  const close = () => setSheet((s) => ({ ...s, open: false }));
+  const open = (name = '') => {
+    openSeq.current = sheet.seq + 1;
+    setSheet({ open: true, name, seq: sheet.seq + 1 });
+  };
+  const close = () => {
+    openSeq.current = null;
+    setSheet((s) => ({ ...s, open: false }));
+  };
 
   const element = (
     <>
@@ -32,13 +40,17 @@ export function useCustomIngredientFlow({ onAddMore }: { onAddMore: () => void }
         key={sheet.seq}
         visible={sheet.open}
         initialName={sheet.name}
-        onAdd={({ name, category, art }) => {
-          const item: FridgeItem = { id: makeCustomId(name), name, category, art, custom: true };
-          fridge.add(item);
+        onAdd={async ({ name, category, art }) => {
+          const item: FridgeItem = { id: itemIdFor(name), name, category, art, custom: true };
+          const seq = sheet.seq;
+          // 저장에 실패하면 시트를 그대로 두고 안내한다
+          if (!(await fridge.add(item))) return false;
+          if (openSeq.current !== seq) return true;
           close();
           // iOS 는 시트가 다 내려간 뒤(onDismiss)에 띄워야 모달이 겹치지 않는다
           if (Platform.OS === 'ios') pending.current = item;
           else setAdded(item);
+          return true;
         }}
         onDismiss={() => {
           if (pending.current) setAdded(pending.current);

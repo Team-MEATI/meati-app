@@ -19,7 +19,8 @@ type Props = {
   visible: boolean;
   /** 검색 결과 없음(FR-05)에서 열면 검색어를 미리 채운다 */
   initialName?: string;
-  onAdd: (input: { name: string; category: FridgeCategory; art: ArtKey }) => void;
+  /** 저장에 실패하면 false */
+  onAdd: (input: { name: string; category: FridgeCategory; art: ArtKey }) => Promise<boolean>;
   onClose: () => void;
   /** (iOS) 시트가 완전히 닫힌 뒤. 다음 모달은 이때 띄워야 iOS 에서 겹쳐 뜨지 않는다 */
   onDismiss?: () => void;
@@ -59,15 +60,24 @@ export function AddIngredientSheet({ visible, initialName = '', onAdd, onClose, 
   const [category, setCategory] = useState<FridgeCategory>('Oils');
   const [art, setArt] = useState<ArtKey>('bbqSauce');
   const [focused, setFocused] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const trimmed = name.trim();
-  const duplicate = !!trimmed && fridge.hasName(trimmed);
-  const canAdd = !!trimmed && !duplicate;
+  // 저장하는 동안에는 방금 넣은 이름이 이미 냉장고에 있으므로 중복으로 보지 않는다
+  const duplicate = !saving && !!trimmed && fridge.hasName(trimmed);
+  const canAdd = !!trimmed && !duplicate && !saving;
 
-  const submit = () => {
+  const submit = async () => {
     if (!canAdd) return;
     Keyboard.dismiss();
-    onAdd({ name: trimmed, category, art });
+    setFailed(false);
+    setSaving(true);
+    const ok = await onAdd({ name: trimmed, category, art });
+    // 성공하면 시트가 닫히는 동안 모양이 바뀌지 않게 그대로 둔다
+    if (ok) return;
+    setSaving(false);
+    setFailed(true);
   };
 
   // 키보드가 있으면 시트 안쪽 아래 여백을 키보드 높이만큼 늘려 내용을 키보드 위로 올린다
@@ -128,6 +138,7 @@ export function AddIngredientSheet({ visible, initialName = '', onAdd, onClose, 
                 placeholder="e.g. Truffle oil"
                 placeholderTextColor="rgba(161,165,172,0.71)"
                 maxLength={MAX_NAME}
+                editable={!saving}
                 autoCorrect={false}
                 returnKeyType="done"
                 selectionColor={Palette.bgBrand}
@@ -185,6 +196,12 @@ export function AddIngredientSheet({ visible, initialName = '', onAdd, onClose, 
             <Text style={styles.infoText}>Custom items still help us match recipes.</Text>
           </View>
 
+          {failed && (
+            <Text style={styles.error} accessibilityRole="alert">
+              Couldn&apos;t save it. Please try again.
+            </Text>
+          )}
+
           <Pressable
             onPress={submit}
             disabled={!canAdd}
@@ -192,7 +209,7 @@ export function AddIngredientSheet({ visible, initialName = '', onAdd, onClose, 
             accessibilityState={{ disabled: !canAdd }}
             style={({ pressed }) => [styles.cta, !canAdd && styles.ctaDisabled, pressed && styles.pressed]}
           >
-            <Text style={styles.ctaText}>Add to My Fridge</Text>
+            <Text style={styles.ctaText}>{saving ? 'Adding…' : 'Add to My Fridge'}</Text>
           </Pressable>
         </View>
       </View>

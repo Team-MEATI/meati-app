@@ -33,6 +33,12 @@ const CATALOG: CatalogIngredient[] = [
   { id: 'black-pepper', name: 'Black pepper', category: 'Spices', art: 'seaSalt' },
 ];
 
+/** 이름이 같은 카탈로그 재료 (대소문자 무시). 서버는 이름만 저장하므로 그림·id 를 이걸로 찾는다 */
+export function findCatalogByName(name: string) {
+  const key = name.trim().toLowerCase();
+  return CATALOG.find((it) => it.name.toLowerCase() === key);
+}
+
 /** 이름에 검색어가 들어간 재료. 검색어로 시작하는 것을 먼저 보여준다 */
 export async function searchIngredients(query: string): Promise<CatalogIngredient[]> {
   const q = query.trim().toLowerCase();
