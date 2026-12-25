@@ -32,6 +32,7 @@ const SHORTCUTS: { label: string; href: Href }[] = [
   { label: 'OB-06 마트 선택', href: '/setup/mart' },
   { label: 'HM-01 홈 (하단 탭)', href: '/home' },
   { label: 'MT-01 라벨 스캔', href: '/scan' },
+  { label: 'MT-02 스캔 실패 (분석부터)', href: '/scan-analyzing?fail=1' },
 ];
 
 type Status = {

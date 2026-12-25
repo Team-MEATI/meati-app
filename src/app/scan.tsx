@@ -1,6 +1,5 @@
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Image } from 'expo-image';
-import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
@@ -9,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FontFamily, Palette, Radius } from '@/constants/theme';
 import { DEMO_MODE } from '@/lib/demo';
+import { pickLabelPhoto } from '@/lib/label-photo';
 import { SAMPLE_LABEL_PHOTO, scanSession } from '@/lib/scan';
 
 /**
@@ -84,18 +84,12 @@ export default function ScanScreen() {
     }
   };
 
-  // 갤러리에서 라벨 사진 고르기 — 시스템 사진 선택기를 써서 별도 권한 요청 없이 동작한다
+  // 갤러리에서 라벨 사진 고르기 → 자르기(/scan-crop) → 분석
   const pickFromGallery = async () => {
     if (capturing) return;
     setCapturing(true);
-    try {
-      const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.7 });
-      if (!picked.canceled && picked.assets[0]) analyze(picked.assets[0].uri);
-    } catch (e) {
-      console.warn('[scan] pickFromGallery failed', e);
-    } finally {
-      setCapturing(false);
-    }
+    await pickLabelPhoto();
+    setCapturing(false);
   };
 
   return (

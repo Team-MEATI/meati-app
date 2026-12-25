@@ -1,0 +1,36 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="ing_garlic">
+<rect width="42" height="42" rx="21" fill="#F7F7F7"/>
+<g id="Group 1597880578">
+<g id="Union" filter="url(#filter0_d_0_91)">
+<use xlink:href="#stroke0_0_91" fill="white"/>
+<mask id="stroke1_0_91" maskUnits="userSpaceOnUse" x="6.81763" y="11.6426" width="29" height="19" fill="black">
+<rect fill="white" x="6.81763" y="11.6426" width="29" height="19"/>
+<use xlink:href="#stroke0_0_91"/>
+</mask>
+<path d="M8.81763 20.9941C8.81792 16.1282 14.1709 13.2088 21.47 13.6953C28.7693 14.1819 33.6353 17.5882 33.1487 21.9678C32.662 26.3474 26.8227 28.7806 20.01 28.2939C13.1974 27.8073 8.81763 25.3737 8.81763 20.9941Z" stroke-width="4" stroke-linecap="round" stroke="white" mask="url(#stroke1_0_91)"/>
+</g>
+<g id="Group 1597880577">
+<path id="Vector" d="M8.81763 20.996C8.81763 16.1297 14.1705 13.21 21.4699 13.6966C28.7692 14.1832 33.6355 17.5896 33.1488 21.9692C32.6622 26.3488 26.8227 28.7819 20.01 28.2953C13.1972 27.8087 8.81763 25.3756 8.81763 20.996Z" fill="#F3D9C0"/>
+<path id="Vector_2" d="M10.7641 20.995C10.7641 17.3453 15.387 15.1555 21.4698 15.3988C27.5526 15.6421 31.4456 18.3185 31.2023 21.7249C30.959 25.1313 26.0928 26.8344 20.4966 26.5911C14.9004 26.3478 10.7641 24.4013 10.7641 20.995Z" fill="#C9545A"/>
+<g id="Vector_3">
+<path d="M16.6058 18.5387L15.1996 23.1087ZM20.1212 17.8356L18.3635 24.1633ZM23.6366 18.1871L21.8789 24.1633ZM26.8004 19.2417L25.3942 23.4602Z" fill="#F4E3D4"/>
+<path d="M16.6058 18.5387L15.1996 23.1087M20.1212 17.8356L18.3635 24.1633M23.6366 18.1871L21.8789 24.1633M26.8004 19.2417L25.3942 23.4602" stroke-width="1.5" stroke-linecap="round" stroke="#AE4249"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_91" x="4.41763" y="11.2427" width="33.1652" height="23.5126" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="1.2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_91"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_91" result="shape"/>
+</filter>
+<path id="stroke0_0_91" d="M8.81763 20.9941C8.81792 16.1282 14.1709 13.2088 21.47 13.6953C28.7693 14.1819 33.6353 17.5882 33.1487 21.9678C32.662 26.3474 26.8227 28.7806 20.01 28.2939C13.1974 27.8073 8.81763 25.3737 8.81763 20.9941Z"/>
+</defs>
+</svg>

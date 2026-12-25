@@ -1,11 +1,12 @@
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FontFamily } from '@/constants/theme';
+import { DEMO_MODE } from '@/lib/demo';
 import { useFridge } from '@/lib/fridge-store';
 import { atLeast, buildResult, matchKoreanCut, recognizeLabel, scanSession } from '@/lib/scan';
 
@@ -39,6 +40,9 @@ export default function ScanAnalyzingScreen() {
   const insets = useSafeAreaInsets();
   const { loaded: fridgeLoaded } = useFridge();
   const photo = scanSession.photo;
+  // 개발·시연 중에 실패 흐름을 볼 때만 쓴다 (/scan-analyzing?fail=1)
+  const { fail } = useLocalSearchParams<{ fail?: string }>();
+  const simulateFail = (__DEV__ || DEMO_MODE) && fail === '1';
 
   const [step, setStep] = useState(0); // 0·1·2 진행 중, 3 완료
   const [cutText, setCutText] = useState<string | null>(null);
@@ -69,8 +73,12 @@ export default function ScanAnalyzingScreen() {
     cancelled.current = false;
 
     (async () => {
-      const ocr = await atLeast(STEP_MS, recognizeLabel(photo));
+      const ocr = await atLeast(STEP_MS, recognizeLabel(photo, { simulateFail }).catch(() => null));
       if (cancelled.current) return;
+      if (!ocr?.cutText.trim()) {
+        router.replace('/scan-fail');
+        return;
+      }
       setCutText(ocr.cutText);
       setPriceText(ocr.priceText);
       setStep(1);
@@ -95,7 +103,7 @@ export default function ScanAnalyzingScreen() {
     return () => {
       cancelled.current = true;
     };
-  }, [fridgeLoaded, photo]);
+  }, [fridgeLoaded, photo, simulateFail]);
 
   const cancel = () => {
     cancelled.current = true;
