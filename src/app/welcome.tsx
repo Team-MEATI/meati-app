@@ -1,12 +1,11 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AuthButton } from '@/components/auth/auth-button';
 import { WelcomeArt } from '@/components/auth/welcome-art';
 import { FontFamily } from '@/constants/theme';
-import { HOME_ROUTE } from '@/lib/post-auth';
+import { HOME_ROUTE, resetTo } from '@/lib/post-auth';
 
 // Figma: AU-09_Welcome (취향 설문 완료 후 환영 화면)
 // 취향 설문(OB-04~06) 저장 → 이 화면 → 홈
@@ -22,7 +21,7 @@ export default function WelcomeScreen() {
       </View>
 
       <View style={styles.footer}>
-        <AuthButton label="Start Exploring" onPress={() => router.replace(HOME_ROUTE)} />
+        <AuthButton label="Start Exploring" onPress={() => resetTo(HOME_ROUTE)} />
       </View>
     </LinearGradient>
   );
