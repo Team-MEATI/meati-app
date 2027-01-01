@@ -25,6 +25,8 @@ export type MeatCut = {
   productionType?: string | null;
   msaInfo?: string | null;
   imageUrl?: string | null;
+  /** false 면 굽기 타이머를 쓸 수 없는 부위 (양지·다진 고기 등) */
+  timerSupported?: boolean;
 };
 
 export type OcrResult = {
@@ -45,6 +47,8 @@ export type ScanResult = {
   /** 한국 마트 기준 비교 가격 (아직 데이터 없음 → 데모 고정값) */
   krwPriceText: string;
   traits: { label: string; icon: 'spark' | 'star' | 'flame' | 'check' }[];
+  /** 사용자가 부위를 직접 바꿨으면 true */
+  cutEdited?: boolean;
   /** 추천 레시피에 필요한 재료 (냉장고와 비교) */
   pairingIngredients: string[];
 };
@@ -52,17 +56,32 @@ export type ScanResult = {
 /** 카메라를 못 쓸 때(웹·권한 거부) 데모에서 대신 쓰는 라벨 사진 */
 export const SAMPLE_LABEL_PHOTO = require('../../assets/images/scan/sample-label.jpg');
 
+/** 갤러리에서 고른, 아직 자르기 전 사진 */
+let pickedPhoto: string | null = null;
+
 let session: { photo: number | string | null; result: ScanResult | null } = { photo: null, result: null };
 
 export const scanSession = {
   start(photo: number | string) {
     session = { photo, result: null };
   },
+  setPicked(uri: string) {
+    pickedPhoto = uri;
+  },
+  get picked() {
+    return pickedPhoto;
+  },
   get photo() {
     return session.photo ?? SAMPLE_LABEL_PHOTO;
   },
   setResult(result: ScanResult) {
     session.result = result;
+  },
+  /** 사용자가 부위를 직접 바꿨을 때 (바텀시트·부위 검색). 라벨에서 읽은 가격·특징은 그대로 둔다 */
+  changeCut(cut: MeatCut, info: { bestFor: string[]; stats: { tenderness: number; marbling: number } | null }) {
+    if (!session.result) return null;
+    session.result = { ...session.result, cut, traits: traitsFor(info), cutEdited: true };
+    return session.result;
   },
   get result() {
     return session.result;
@@ -80,8 +99,10 @@ const MOCK_OCR: OcrResult = {
   rawText: 'AUSTRALIAN BEEF QUICK COOK SCOTCH FILLET 170g BEST BEFORE 05.12.19',
 };
 
-// TODO(#19): 서버 OCR 이 생기면 사진을 업로드하고 응답을 그대로 돌려준다.
-export async function recognizeLabel(_photo: number | string): Promise<OcrResult> {
+/** 라벨을 읽지 못하면 null → 스캔 실패 화면(/scan-fail) */
+// TODO(#19): 서버 OCR 이 생기면 사진을 업로드하고 응답을 그대로 돌려준다. 글자를 못 읽었으면 null 을 돌려준다.
+export async function recognizeLabel(_photo: number | string, { simulateFail = false } = {}): Promise<OcrResult | null> {
+  if (simulateFail) return null;
   return MOCK_OCR;
 }
 
@@ -147,6 +168,26 @@ export function buildResult(photo: number | string, ocr: OcrResult, cut: MeatCut
     ],
     pairingIngredients: PAIRING_INGREDIENTS,
   };
+}
+
+/** 부위를 바꾸면 라벨 특징(Grass Fed·MSA)은 두고 조리법·식감 칩만 그 부위에 맞춘다 */
+function traitsFor({
+  bestFor,
+  stats,
+}: {
+  bestFor: string[];
+  stats: { tenderness: number; marbling: number } | null;
+}): ScanResult['traits'] {
+  const traits: ScanResult['traits'] = [
+    { label: 'Grass Fed', icon: 'spark' },
+    { label: 'MSA', icon: 'star' },
+  ];
+  if (bestFor[0]) traits.push({ label: bestFor[0], icon: 'flame' });
+  if (stats) {
+    const texture = stats.marbling >= 4 ? 'Juicy' : stats.tenderness >= 4 ? 'Tender' : 'Lean';
+    traits.push({ label: texture, icon: 'check' });
+  }
+  return traits;
 }
 
 /** 단계가 너무 빨리 끝나 화면이 번쩍 넘어가지 않도록 최소 시간을 보장한다 */

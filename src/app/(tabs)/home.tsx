@@ -14,7 +14,8 @@ import {
   TimerCard,
   type RecipePreview,
 } from '@/components/home/home-cards';
-import { fetchRecipe, toDifficulty } from '@/lib/recipes-api';
+import { recipeDisplay } from '@/lib/recipe-catalog';
+import { fetchRecipes, toDifficulty, type RecipeSummary } from '@/lib/recipes-api';
 import { fetchMyProfile, type Language } from '@/lib/users-api';
 
 /**
@@ -23,11 +24,9 @@ import { fetchMyProfile, type Language } from '@/lib/users-api';
  */
 
 /**
- * 인기 레시피: 서버의 시연용 레시피 3개(id 2·3·4)에 연결한다. (API 명세서 "시연용 데이터")
- * 레시피 목록 API(GET /recipes)는 아직 없어서 id 는 여기서 고르고,
- * 난이도·조리 시간은 GET /recipes/:id 로 받아 덮어쓴다. (서버 제목은 한국어라 화면 문구는 영어로 둔다)
- * 평점은 서버에 없는 값이라 시안의 예시를 그대로 쓴다.
- * TODO: 레시피 목록 API 생기면 목록 통째로 서버 값으로 교체
+ * 인기 레시피: GET /recipes 로 받은 목록을 보여준다. 서버에 인기순이 없어 시연용 3개(id 2·3·4)를 앞에 둔다.
+ * 아래 값은 목록을 받기 전이나 오프라인일 때 쓴다.
+ * 설명·평점은 서버에 없는 값이라 시연용 레시피에만 시안의 예시를 붙인다.
  */
 const POPULAR_RECIPES: RecipePreview[] = [
   {
@@ -59,6 +58,25 @@ const POPULAR_RECIPES: RecipePreview[] = [
   },
 ];
 
+const MAX_POPULAR = 5;
+
+function toPopular(list: RecipeSummary[]): RecipePreview[] {
+  const rank = (id: number) => {
+    const i = POPULAR_RECIPES.findIndex((p) => p.id === id);
+    return i < 0 ? POPULAR_RECIPES.length : i;
+  };
+  return [...list]
+    .sort((a, b) => rank(a.id) - rank(b.id))
+    .slice(0, MAX_POPULAR)
+    .map((r) => ({
+      ...POPULAR_RECIPES.find((p) => p.id === r.id),
+      id: r.id,
+      ...recipeDisplay(r),
+      difficulty: toDifficulty(r.difficulty),
+      time: `${r.cookingTime} min`,
+    }));
+}
+
 /** 상단 로케일 칩 문구. 취향 설문(OB-04)에서 고른 언어를 따른다 */
 const LOCALE_CHIP: Record<Language, string> = {
   ko: 'KR · ₩',
@@ -88,17 +106,11 @@ export default function HomeScreen() {
       })
       .catch(() => {}); // 비회원·오프라인이면 이름 없이 인사하고 기본 로케일을 쓴다
 
-    // 하나가 실패해도 나머지는 반영하고, 실패한 카드는 위의 기본값을 그대로 보여준다
-    Promise.allSettled(POPULAR_RECIPES.map((r) => fetchRecipe(r.id))).then((results) => {
-      if (!alive) return;
-      setRecipes(
-        POPULAR_RECIPES.map((r, i) => {
-          const res = results[i];
-          if (res.status !== 'fulfilled') return r;
-          return { ...r, difficulty: toDifficulty(res.value.difficulty), time: `${res.value.cookingTime} min` };
-        }),
-      );
-    });
+    fetchRecipes()
+      .then((list) => {
+        if (alive && list.length > 0) setRecipes(toPopular(list));
+      })
+      .catch(() => {}); // 실패하면 위의 기본값을 그대로 보여준다
 
     return () => {
       alive = false;

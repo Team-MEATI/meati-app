@@ -1,18 +1,22 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { IngredientArt } from '@/components/fridge/ingredient-art';
+import { EditCutSheet } from '@/components/scan/edit-cut-sheet';
 import { FontFamily, Palette } from '@/constants/theme';
+import { toMeatCut, type CutOption } from '@/lib/cut-catalog';
 import { useFridge, type ArtKey } from '@/lib/fridge-store';
 import { fridgeMatches, scanSession, type ScanResult } from '@/lib/scan';
 
 /**
  * MT-02 스캔 결과 (Figma: MT-02_Scan_Result_Success)
  * 읽은 호주 부위 ⇄ 한국 부위, 특징 칩, 냉장고 재료 매칭, 레시피·와인 추천, 다시 스캔 / 굽기 타이머.
+ * 부위가 틀리면 Reselect meat cut → 부위 바꾸기 시트(MT-02_Edit_Cut_Sheet) → 없으면 부위 직접 검색(/cut-search).
  * 부위 이름은 GET /meat-cuts 에서 받은 실제 값, 가격 비교·특징·추천 카드는 아직 API 가 없어 데모 값이다. (lib/scan.ts)
  */
 
@@ -41,7 +45,16 @@ const TRAIT_ICON: Record<ScanResult['traits'][number]['icon'], number> = {
 export default function ScanResultScreen() {
   const insets = useSafeAreaInsets();
   const { items } = useFridge();
-  const result = scanSession.result;
+  const [result, setResult] = useState(() => scanSession.result);
+  const [sheet, setSheet] = useState({ open: false, seq: 0 });
+  const searchPending = useRef(false);
+
+  // 부위 검색에서 고르고 돌아오면 바뀐 결과를 다시 읽는다
+  useFocusEffect(
+    useCallback(() => {
+      if (scanSession.result) setResult(scanSession.result);
+    }, []),
+  );
 
   // 새로고침 등으로 결과가 없으면 카메라로 돌려보낸다
   if (!result) return <Redirect href="/scan" />;
@@ -50,6 +63,21 @@ export default function ScanResultScreen() {
   const awayPrice = ocr.priceText ?? '';
   const matches = fridgeMatches(items, result.pairingIngredients);
   const ready = matches.filter((m) => m.ready);
+
+  const openSheet = () => setSheet((s) => ({ open: true, seq: s.seq + 1 }));
+  const closeSheet = () => setSheet((s) => ({ ...s, open: false }));
+
+  const updateCut = (option: CutOption) => {
+    setResult(scanSession.changeCut(toMeatCut(option), option));
+    closeSheet();
+  };
+
+  const openSearch = () => {
+    closeSheet();
+    // iOS 는 시트가 다 내려간 뒤(onDismiss)에 열어야 화면이 겹치지 않는다
+    if (Platform.OS === 'ios') searchPending.current = true;
+    else router.push('/cut-search');
+  };
 
   const goHome = () => router.dismissTo('/home');
 
@@ -80,7 +108,7 @@ export default function ScanResultScreen() {
           />
           <View style={styles.matched}>
             <Image source={ASSETS.check} style={{ width: 10.66, height: 10.66 }} />
-            <Text style={styles.matchedText}>Label Matched!</Text>
+            <Text style={styles.matchedText}>{result.cutEdited ? 'Cut Updated!' : 'Label Matched!'}</Text>
           </View>
         </View>
 
@@ -103,9 +131,9 @@ export default function ScanResultScreen() {
               <Text style={[styles.ticketPrice, { color: ORANGE }]}>{result.krwPriceText}</Text>
             </View>
           </View>
-          <Text style={styles.caption} numberOfLines={1}>
-            {cut.nameEn} ({awayPrice}) ⇄ {cut.nameKr} ({result.krwPriceText})
-          </Text>
+          <Pressable onPress={openSheet} accessibilityRole="button" hitSlop={12} style={styles.reselect}>
+            <Text style={styles.reselectText}>Reselect meat cut</Text>
+          </Pressable>
         </View>
 
         {/* 특징 칩 */}
@@ -179,6 +207,20 @@ export default function ScanResultScreen() {
           <Text style={styles.btnPrimaryText}>Start Grill Timer</Text>
         </Pressable>
       </View>
+
+      <EditCutSheet
+        // 열 때마다 현재 부위에서 새로 고른다
+        key={sheet.seq}
+        visible={sheet.open}
+        current={cut}
+        onUpdate={updateCut}
+        onSearch={openSearch}
+        onClose={closeSheet}
+        onDismiss={() => {
+          if (searchPending.current) router.push('/cut-search');
+          searchPending.current = false;
+        }}
+      />
     </View>
   );
 }
@@ -274,7 +316,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: ORANGE,
   },
-  caption: { fontFamily: FontFamily.regular, fontSize: 13, lineHeight: 18.2, letterSpacing: -0.065, color: '#A09994' },
+  reselect: { alignSelf: 'flex-start' },
+  reselectText: {
+    fontFamily: FontFamily.regular,
+    fontSize: 13,
+    lineHeight: 18.2,
+    letterSpacing: -0.065,
+    color: '#A09994',
+    textDecorationLine: 'underline',
+  },
 
   traits: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   trait: {

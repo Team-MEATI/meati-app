@@ -155,7 +155,7 @@ export function RecipeRow({ recipe, onPress }: { recipe: RecipeListItem; onPress
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
       <View style={styles.dish}>
-        <Image source={recipe.image} contentFit="cover" style={[styles.dishImage, recipe.imageBox]} />
+        {!!recipe.image && <Image source={recipe.image} contentFit="cover" style={StyleSheet.absoluteFill} />}
       </View>
       <View style={styles.rowText}>
         <Text style={styles.rowTitle} numberOfLines={1}>
@@ -224,8 +224,7 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.bgCanvas,
     overflow: 'hidden',
   },
-  dish: { width: 75, height: 75, borderRadius: 17.93, overflow: 'hidden' },
-  dishImage: { position: 'absolute' },
+  dish: { width: 75, height: 75, borderRadius: 17.93, overflow: 'hidden', backgroundColor: '#F2F2F2' },
   rowText: { flex: 1, padding: 4 },
   rowTitle: {
     height: 29,

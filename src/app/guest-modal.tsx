@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AuthButton } from '@/components/auth/auth-button';
 import { AuthColors } from '@/constants/auth-theme';
 import { FontFamily } from '@/constants/theme';
+import { HOME_ROUTE, resetTo } from '@/lib/post-auth';
 
 // Figma: AU-10_Guest_Modal (402 x 874 기준) — 로그인 화면 위에 올라오는 하단 시트
 const MASCOT = require('../../assets/images/auth/guest-mascot.svg');
@@ -63,7 +64,7 @@ export default function GuestModal() {
         <View style={styles.actions}>
           <AuthButton label="Create Account" onPress={() => router.replace('/signup')} />
           <Pressable
-            onPress={() => router.replace('/home')}
+            onPress={() => resetTo(HOME_ROUTE)}
             accessibilityRole="button"
             style={({ pressed }) => [styles.guestButton, pressed && { opacity: 0.85 }]}
           >

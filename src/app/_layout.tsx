@@ -31,6 +31,11 @@ export default function RootLayout() {
         {/* 촬영 후 분석 → 결과. 스캔 모달 위에 쌓여야 해서 모달 계열로 띄운다 */}
         <Stack.Screen name="scan-analyzing" options={{ presentation: 'fullScreenModal', animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="scan-result" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
+        {/* 라벨을 못 읽었을 때 → 다시 찍기 / 갤러리 사진 자르기. 자르는 중 쓸어서 닫히지 않게 한다 */}
+        <Stack.Screen name="scan-fail" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
+        <Stack.Screen name="scan-crop" options={{ presentation: 'fullScreenModal', animation: 'fade', gestureEnabled: false }} />
+        {/* 부위 바꾸기 시트에 없을 때 직접 검색. 결과 화면(모달) 위에 쌓인다 */}
+        <Stack.Screen name="cut-search" options={{ presentation: 'fullScreenModal', animation: 'slide_from_right' }} />
         {/* 로그인 화면 위에 반투명으로 올라오는 하단 시트 */}
         <Stack.Screen
           name="guest-modal"

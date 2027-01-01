@@ -43,10 +43,19 @@ export async function resolvePostAuthRoute(): Promise<Href | null> {
   }
 }
 
-/** resolvePostAuthRoute 결과로 화면을 바꾼다. 뒤로 가기로 로그인 화면에 돌아가지 않도록 replace. */
+/**
+ * 지나온 화면을 모두 닫고 이동한다. 로그인·가입·설문이 끝난 뒤 뒤로 가기로 그 화면들에 돌아가지 않게 한다.
+ * (replace 만 쓰면 지금 화면만 바뀌고 그 아래 쌓인 화면은 남는다)
+ */
+export function resetTo(href: Href) {
+  if (router.canDismiss()) router.dismissAll();
+  router.replace(href);
+}
+
+/** resolvePostAuthRoute 결과로 화면을 바꾼다. */
 export async function routeAfterAuth() {
   const next = await resolvePostAuthRoute();
   if (!next) return;
   if (next === SETUP_ROUTE) resetOnboardingDraft();
-  router.replace(next);
+  resetTo(next);
 }

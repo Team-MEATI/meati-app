@@ -212,12 +212,13 @@ export type RecipePreview = {
   /** 서버 레시피 id (GET /recipes/:id) */
   id: number;
   title: string;
-  subtitle: string;
-  rating: string;
+  /** 서버에 없는 값이라 시연용 레시피에만 있다 */
+  subtitle?: string;
+  rating?: string;
   difficulty: Difficulty;
   time: string;
   /** 없으면 회색 상자만 보인다 */
-  image?: ImageSource;
+  image?: ImageSource | number | string;
 };
 
 const DIFFICULTY_TAG: Record<Difficulty, TagType> = { Easy: 'success', Medium: 'brand', Hard: 'danger' };
@@ -234,15 +235,19 @@ export function RecipeCard({ recipe, onPress }: { recipe: RecipePreview; onPress
         <Text style={styles.recipeTitle} numberOfLines={1}>
           {recipe.title}
         </Text>
-        <Text style={styles.recipeSub} numberOfLines={1}>
-          {recipe.subtitle}
-        </Text>
-        <View style={styles.rating}>
-          <View style={styles.starBox}>
-            <Image source={img.star} style={styles.star} />
+        {!!recipe.subtitle && (
+          <Text style={styles.recipeSub} numberOfLines={1}>
+            {recipe.subtitle}
+          </Text>
+        )}
+        {!!recipe.rating && (
+          <View style={styles.rating}>
+            <View style={styles.starBox}>
+              <Image source={img.star} style={styles.star} />
+            </View>
+            <Text style={styles.ratingText}>{recipe.rating}</Text>
           </View>
-          <Text style={styles.ratingText}>{recipe.rating}</Text>
-        </View>
+        )}
       </View>
     </Tappable>
   );
